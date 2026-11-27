@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="paper">#FBF8F0</color>
+    <color name="ink">#23303D</color>
+    <color name="ink_light">#6B7682</color>
+    <color name="cover">#2E5A7A</color>
+    <color name="cover_dark">#244A65</color>
+    <color name="cover_text">#B9CAD8</color>
+    <color name="rule">#CFDCE6</color>
+    <color name="margin_red">#C8504A</color>
+</resources>
