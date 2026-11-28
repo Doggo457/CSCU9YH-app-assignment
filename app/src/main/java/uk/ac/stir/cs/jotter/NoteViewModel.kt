@@ -6,15 +6,17 @@ import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.SavedStateHandle
 import java.time.LocalDate
 import java.util.concurrent.Executors
 
-class NoteViewModel(application: Application) : AndroidViewModel(application) {
+class NoteViewModel(application: Application, savedState: SavedStateHandle) :
+    AndroidViewModel(application) {
 
     private val database = NoteDatabase(application)
     private val background = Executors.newSingleThreadExecutor()
 
-    private val _date = MutableLiveData(LocalDate.now())
+    private val _date = savedState.getLiveData("date", LocalDate.now())
     val date: LiveData<LocalDate> get() = _date
 
     private val _notes = MutableLiveData<List<Note>>(emptyList())
