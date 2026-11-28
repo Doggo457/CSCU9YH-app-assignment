@@ -21,7 +21,7 @@ class NoteListFragment : Fragment() {
 
     private lateinit var viewModel: NoteViewModel
 
-    // sets up the list, the search box and the only this day box
+    // sets up the list, the search box and the only picked day box
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

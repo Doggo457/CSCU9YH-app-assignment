@@ -33,7 +33,10 @@ class NoteListAdapter(private val context: Context) : BaseAdapter() {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView
             ?: LayoutInflater.from(context).inflate(R.layout.item_note, parent, false)
-        val row = view.tag as? RowViews ?: RowViews(view).also { view.tag = it }
+        if (view.tag == null) {
+            view.tag = RowViews(view)
+        }
+        val row = view.tag as RowViews
         val note = notes[position]
 
         // only the first note of a day shows the date

@@ -54,23 +54,23 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
 
     // saves a note for the picked day
     fun addNote(text: String) {
-        val day = pickedDate()
-        runAndRefresh { database.addNote(day, text) }
+        val date = pickedDate()
+        refresh { database.addNote(date, text) }
     }
 
     // saves changes to a note
     fun updateNote(note: Note, text: String) {
-        runAndRefresh { database.updateNote(note.id, text) }
+        refresh { database.updateNote(note.id, text) }
     }
 
     // deletes one note
     fun deleteNote(note: Note) {
-        runAndRefresh { database.deleteNote(note.id) }
+        refresh { database.deleteNote(note.id) }
     }
 
     // deletes everything
     fun deleteAllNotes() {
-        runAndRefresh { database.deleteAllNotes() }
+        refresh { database.deleteAllNotes() }
     }
 
     // changes what the notes list is searching for
@@ -81,7 +81,7 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
         }
     }
 
-    // turns the only this day box on or off
+    // filters the notes list to just the picked day, or shows every day again
     fun showOnlyPickedDay(show: Boolean) {
         if (show != _onlyPickedDay.value) {
             _onlyPickedDay.value = show
@@ -102,21 +102,17 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
         _notesTabRequested.value = false
     }
 
-    // reloads the notes
-    private fun refresh() {
-        runAndRefresh { }
-    }
-
-    // does the database work in the background then reloads the list
-    private fun runAndRefresh(change: () -> Unit) {
-        val day = pickedDate()
+    // does any database change in the background, then reloads the list, the day count and the dots
+    private fun refresh(change: () -> Unit = {}) {
+        // take copies now, the background job runs later
+        val date = pickedDate()
         val search = _searchText.value?.trim() ?: ""
-        val dateFilter = if (_onlyPickedDay.value == true) day else null
+        val dateFilter = if (_onlyPickedDay.value == true) date else null
         databaseThread.execute {
             try {
                 change()
                 _notes.postValue(database.findNotes(search, dateFilter))
-                _noteCountOnDate.postValue(database.countNotesOn(day))
+                _noteCountOnDate.postValue(database.countNotesOn(date))
                 _daysWithNotes.postValue(database.daysWithNotes())
             } catch (e: SQLiteException) {
                 Log.e("NoteViewModel", "database problem", e)

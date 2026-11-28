@@ -22,8 +22,8 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
 
     private val firstDayOfWeek = WeekFields.of(Locale.getDefault()).firstDayOfWeek
 
-    // the 7 weekday letters plus 6 weeks of days
-    override fun getCount() = 7 + 6 * 7
+    // a row of weekday letters plus 6 weeks of days
+    override fun getCount() = ROWS * DAYS_IN_WEEK
 
     // the day in a cell
     override fun getItem(position: Int) = dayAt(position)
@@ -39,8 +39,9 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
 
     // the date in a cell, or null for the weekday letters and the gaps around the month
     fun dayAt(position: Int): LocalDate? {
-        val gapsBefore = (month.atDay(1).dayOfWeek.value - firstDayOfWeek.value + 7) % 7
-        val dayNumber = position - 7 - gapsBefore + 1
+        val cellAfterLetters = position - DAYS_IN_WEEK
+        val gapsBefore = (month.atDay(1).dayOfWeek.value - firstDayOfWeek.value + DAYS_IN_WEEK) % DAYS_IN_WEEK
+        val dayNumber = cellAfterLetters - gapsBefore + 1
         return if (dayNumber in 1..month.lengthOfMonth()) month.atDay(dayNumber) else null
     }
 
@@ -48,14 +49,17 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView
             ?: LayoutInflater.from(context).inflate(R.layout.item_day, parent, false)
-        val cell = view.tag as? CellViews ?: CellViews(view).also { view.tag = it }
+        if (view.tag == null) {
+            view.tag = CellViews(view)
+        }
+        val cell = view.tag as CellViews
         val day = dayAt(position)
 
         cell.dayText.background = null
         cell.dayText.setTextColor(color(R.color.ink))
         cell.noteDot.visibility = View.INVISIBLE
 
-        if (position < 7) {
+        if (position < DAYS_IN_WEEK) {
             val weekday = firstDayOfWeek.plus(position.toLong())
             cell.dayText.text = weekday.getDisplayName(TextStyle.NARROW, Locale.getDefault())
             cell.dayText.setTextColor(color(R.color.ink_faded))
@@ -83,5 +87,11 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
     private class CellViews(view: View) {
         val dayText: TextView = view.findViewById(R.id.dayText)
         val noteDot: View = view.findViewById(R.id.noteDot)
+    }
+
+    // grid size, the first row is the weekday letters
+    companion object {
+        const val DAYS_IN_WEEK = 7
+        const val ROWS = 7
     }
 }

@@ -39,8 +39,8 @@ class PickDateFragment : Fragment() {
 
         monthAdapter = MonthAdapter(requireContext())
         monthGrid.adapter = monthAdapter
-        // tall enough for the weekday letters and 6 weeks
-        monthGrid.layoutParams.height = resources.getDimensionPixelSize(R.dimen.day_cell) * 7
+        // tall enough for every row so the grid never scrolls
+        monthGrid.layoutParams.height = resources.getDimensionPixelSize(R.dimen.day_cell) * MonthAdapter.ROWS
         monthGrid.setOnItemClickListener { _, _, position, _ ->
             val day = monthAdapter.dayAt(position)
             if (day != null) {
@@ -93,7 +93,7 @@ class PickDateFragment : Fragment() {
         monthAdapter.notifyDataSetChanged()
     }
 
-    // plays the handshake cat under the calendar, older phones than android 9 just skip it
+    // plays the handshake cat, phones older than android 9 just skip it
     private fun playCatAnimation(catAnimation: ImageView) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             val animation = ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.raw.handshake_cat))

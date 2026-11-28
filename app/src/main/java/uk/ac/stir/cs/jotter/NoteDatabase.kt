@@ -38,7 +38,7 @@ class NoteDatabase(context: Context) {
         helper.writableDatabase.delete(TABLE_NOTES, null, null)
     }
 
-    // gets notes with the search text in them, newest first, optionally just one day
+    // gets notes with the search text in them, newest first, just one day if dateFilter is set
     fun findNotes(search: String, dateFilter: LocalDate?): List<Note> {
         // so % and _ get searched for like normal characters
         val escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
@@ -54,14 +54,14 @@ class NoteDatabase(context: Context) {
             TABLE_NOTES, null, where, args.toTypedArray(),
             null, null, "$KEY_DATE DESC, $KEY_CREATED DESC"
         ).use { cursor ->
+            val idColumn = cursor.getColumnIndexOrThrow(KEY_ID)
+            val dateColumn = cursor.getColumnIndexOrThrow(KEY_DATE)
+            val textColumn = cursor.getColumnIndexOrThrow(KEY_TEXT)
             while (cursor.moveToNext()) {
-                notes.add(
-                    Note(
-                        cursor.getLong(cursor.getColumnIndexOrThrow(KEY_ID)),
-                        LocalDate.parse(cursor.getString(cursor.getColumnIndexOrThrow(KEY_DATE))),
-                        cursor.getString(cursor.getColumnIndexOrThrow(KEY_TEXT))
-                    )
-                )
+                val id = cursor.getLong(idColumn)
+                val date = LocalDate.parse(cursor.getString(dateColumn))
+                val text = cursor.getString(textColumn)
+                notes.add(Note(id, date, text))
             }
         }
         return notes
@@ -70,9 +70,7 @@ class NoteDatabase(context: Context) {
     // every day that has at least one note
     fun daysWithNotes(): Set<LocalDate> {
         val days = mutableSetOf<LocalDate>()
-        helper.readableDatabase.query(
-            true, TABLE_NOTES, arrayOf(KEY_DATE), null, null, null, null, null, null
-        ).use { cursor ->
+        helper.readableDatabase.rawQuery("SELECT DISTINCT $KEY_DATE FROM $TABLE_NOTES", null).use { cursor ->
             while (cursor.moveToNext()) {
                 days.add(LocalDate.parse(cursor.getString(0)))
             }
@@ -114,7 +112,7 @@ class NoteDatabase(context: Context) {
         }
     }
 
-    // table and column names
+    // database name and version, table and column names
     companion object {
         private const val DATABASE_NAME = "jotter.db"
         private const val DATABASE_VERSION = 1

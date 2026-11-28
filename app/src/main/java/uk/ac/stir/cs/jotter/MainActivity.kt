@@ -34,7 +34,7 @@ class MainActivity : AppCompatActivity() {
         val viewPager = findViewById<ViewPager2>(R.id.pager)
         viewPager.adapter = PageAdapter(this)
 
-        // keep all 3 tabs loaded so the notes list stays up to date
+        // keep all 3 tabs attached, a detached list misses changes made on other tabs
         viewPager.offscreenPageLimit = 2
 
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
