@@ -23,4 +23,6 @@
     <string name="cancel">Cancel</string>
     <string name="delete">Delete</string>
     <string name="deleted">Note deleted</string>
+    <string name="delete_all">Delete all notes</string>
+    <string name="delete_all_question">Delete every note? This can\'t be undone.</string>
 </resources>
