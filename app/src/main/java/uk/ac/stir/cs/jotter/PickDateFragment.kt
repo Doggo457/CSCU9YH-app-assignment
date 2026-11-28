@@ -88,10 +88,10 @@ class PickDateFragment : Fragment() {
         return view
     }
 
-    // plays the handshake cat, phones older than android 9 just skip it
+    // plays the happy cat, phones older than android 9 just skip it
     private fun playCatAnimation(catAnimation: ImageView) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val animation = ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.raw.handshake_cat))
+            val animation = ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.raw.happy_cat))
             catAnimation.setImageDrawable(animation)
             (animation as? AnimatedImageDrawable)?.start()
         } else {
