@@ -39,14 +39,14 @@ class NoteDatabase(context: Context) {
     }
 
     // gets notes with the search text in them, newest first, optionally just one day
-    fun findNotes(search: String, onlyDate: LocalDate?): List<Note> {
+    fun findNotes(search: String, dateFilter: LocalDate?): List<Note> {
         // so % and _ get searched for like normal characters
         val escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
         var where = "$KEY_TEXT LIKE ? ESCAPE '\\'"
         val args = mutableListOf("%$escaped%")
-        if (onlyDate != null) {
+        if (dateFilter != null) {
             where += " AND $KEY_DATE = ?"
-            args.add(onlyDate.toString())
+            args.add(dateFilter.toString())
         }
 
         val notes = mutableListOf<Note>()

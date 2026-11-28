@@ -17,7 +17,7 @@
             android:orientation="horizontal">
 
             <ImageButton
-                android:id="@+id/previousMonth"
+                android:id="@+id/previousMonthButton"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
@@ -35,7 +35,7 @@
                 android:textSize="20sp" />
 
             <ImageButton
-                android:id="@+id/nextMonth"
+                android:id="@+id/nextMonthButton"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
@@ -53,7 +53,7 @@
             android:stretchMode="columnWidth" />
 
         <TextView
-            android:id="@+id/dayInfo"
+            android:id="@+id/dayNotesLink"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -63,7 +63,7 @@
             android:minHeight="48dp"
             android:paddingStart="12dp"
             android:paddingEnd="12dp"
-            android:textColor="@color/day_info_text"
+            android:textColor="@color/link_text"
             android:textSize="16sp" />
 
         <LinearLayout
@@ -88,9 +88,9 @@
         </LinearLayout>
 
         <ImageView
-            android:id="@+id/catGif"
+            android:id="@+id/catAnimation"
             android:layout_width="wrap_content"
-            android:layout_height="@dimen/cat_gif_height"
+            android:layout_height="@dimen/cat_animation_height"
             android:layout_marginTop="12dp"
             android:adjustViewBounds="true"
             android:importantForAccessibility="no" />

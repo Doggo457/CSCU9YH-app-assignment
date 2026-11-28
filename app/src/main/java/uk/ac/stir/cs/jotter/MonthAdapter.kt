@@ -51,23 +51,23 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
         val cell = view.tag as? CellViews ?: CellViews(view).also { view.tag = it }
         val day = dayAt(position)
 
-        cell.number.background = null
-        cell.number.setTextColor(color(R.color.ink))
+        cell.dayText.background = null
+        cell.dayText.setTextColor(color(R.color.ink))
         cell.noteDot.visibility = View.INVISIBLE
 
         if (position < 7) {
             val weekday = firstDayOfWeek.plus(position.toLong())
-            cell.number.text = weekday.getDisplayName(TextStyle.NARROW, Locale.getDefault())
-            cell.number.setTextColor(color(R.color.ink_light))
+            cell.dayText.text = weekday.getDisplayName(TextStyle.NARROW, Locale.getDefault())
+            cell.dayText.setTextColor(color(R.color.ink_faded))
         } else if (day == null) {
-            cell.number.text = ""
+            cell.dayText.text = ""
         } else {
-            cell.number.text = day.dayOfMonth.toString()
+            cell.dayText.text = day.dayOfMonth.toString()
             if (day == pickedDate) {
-                cell.number.setBackgroundResource(R.drawable.picked_day)
-                cell.number.setTextColor(color(R.color.paper))
+                cell.dayText.setBackgroundResource(R.drawable.picked_day)
+                cell.dayText.setTextColor(color(R.color.paper))
             } else if (day == LocalDate.now()) {
-                cell.number.setTextColor(color(R.color.accent))
+                cell.dayText.setTextColor(color(R.color.accent))
             }
             if (day in daysWithNotes) {
                 cell.noteDot.visibility = View.VISIBLE
@@ -81,7 +81,7 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
 
     // keeps a cell's views so they're only looked up once
     private class CellViews(view: View) {
-        val number: TextView = view.findViewById(R.id.dayNumber)
+        val dayText: TextView = view.findViewById(R.id.dayText)
         val noteDot: View = view.findViewById(R.id.noteDot)
     }
 }

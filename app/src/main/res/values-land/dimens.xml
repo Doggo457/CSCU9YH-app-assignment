@@ -2,5 +2,5 @@
 <resources>
     <dimen name="day_cell">34dp</dimen>
     <dimen name="day_circle">26dp</dimen>
-    <dimen name="cat_gif_height">120dp</dimen>
+    <dimen name="cat_animation_height">120dp</dimen>
 </resources>

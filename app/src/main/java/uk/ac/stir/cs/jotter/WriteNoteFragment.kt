@@ -29,16 +29,16 @@ class WriteNoteFragment : Fragment() {
         val view = inflater.inflate(R.layout.fragment_write_note, container, false)
         val dateTitle = view.findViewById<TextView>(R.id.dateTitle)
         val noteInput = view.findViewById<EditText>(R.id.noteInput)
-        val charCount = view.findViewById<TextView>(R.id.charCount)
+        val charCountText = view.findViewById<TextView>(R.id.charCountText)
         val maxLength = resources.getInteger(R.integer.max_note_length)
 
         viewModel.date.observe(viewLifecycleOwner) { date ->
             dateTitle.text = date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL))
         }
 
-        charCount.text = getString(R.string.char_count, 0, maxLength)
+        charCountText.text = getString(R.string.char_count, 0, maxLength)
         noteInput.doAfterTextChanged { text ->
-            charCount.text = getString(R.string.char_count, text?.length ?: 0, maxLength)
+            charCountText.text = getString(R.string.char_count, text?.length ?: 0, maxLength)
         }
 
         view.findViewById<Button>(R.id.clearButton).setOnClickListener {

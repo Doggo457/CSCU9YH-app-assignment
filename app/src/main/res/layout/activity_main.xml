@@ -26,7 +26,7 @@
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:tabIndicatorColor="@color/margin_red"
         app:tabSelectedTextColor="@color/on_cover"
-        app:tabTextColor="@color/cover_text" />
+        app:tabTextColor="@color/on_cover_faded" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/pager"

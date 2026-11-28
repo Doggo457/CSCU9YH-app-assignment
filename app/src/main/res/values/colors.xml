@@ -2,10 +2,10 @@
 <resources>
     <color name="paper">#1B1E23</color>
     <color name="ink">#E7E2D7</color>
-    <color name="ink_light">#9AA4AF</color>
+    <color name="ink_faded">#9AA4AF</color>
     <color name="cover">#24425C</color>
     <color name="cover_dark">#1A3247</color>
-    <color name="cover_text">#8FA6BA</color>
+    <color name="on_cover_faded">#8FA6BA</color>
     <color name="on_cover">#F3EFE7</color>
     <color name="accent">#94BCDB</color>
     <color name="rule">#323E4B</color>

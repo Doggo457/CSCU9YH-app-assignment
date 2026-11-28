@@ -6,7 +6,7 @@
     android:orientation="vertical">
 
     <TextView
-        android:id="@+id/dayNumber"
+        android:id="@+id/dayText"
         android:layout_width="@dimen/day_circle"
         android:layout_height="@dimen/day_circle"
         android:gravity="center"

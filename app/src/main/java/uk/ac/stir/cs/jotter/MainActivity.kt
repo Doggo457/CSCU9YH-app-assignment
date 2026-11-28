@@ -43,7 +43,7 @@ class MainActivity : AppCompatActivity() {
 
         // the date tab can ask to jump to the notes tab
         val viewModel = ViewModelProvider(this)[NoteViewModel::class.java]
-        viewModel.openNotesTab.observe(this) { open ->
+        viewModel.notesTabRequested.observe(this) { open ->
             if (open) {
                 viewPager.currentItem = PageAdapter.NOTES_TAB
                 viewModel.notesTabOpened()

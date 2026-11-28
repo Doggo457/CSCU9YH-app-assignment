@@ -30,7 +30,7 @@ class NoteListFragment : Fragment() {
         viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
         val view = inflater.inflate(R.layout.fragment_note_list, container, false)
         val searchInput = view.findViewById<EditText>(R.id.searchInput)
-        val onlyPickedDay = view.findViewById<CheckBox>(R.id.onlyPickedDay)
+        val onlyPickedDayBox = view.findViewById<CheckBox>(R.id.onlyPickedDayBox)
         val noteList = view.findViewById<ListView>(R.id.noteList)
         val emptyText = view.findViewById<TextView>(R.id.emptyText)
 
@@ -50,7 +50,7 @@ class NoteListFragment : Fragment() {
             }
             false
         }
-        onlyPickedDay.setOnCheckedChangeListener { _, checked ->
+        onlyPickedDayBox.setOnCheckedChangeListener { _, checked ->
             viewModel.showOnlyPickedDay(checked)
         }
 
@@ -61,15 +61,15 @@ class NoteListFragment : Fragment() {
             }
         }
         viewModel.onlyPickedDay.observe(viewLifecycleOwner) { only ->
-            onlyPickedDay.isChecked = only
+            onlyPickedDayBox.isChecked = only
         }
 
         viewModel.date.observe(viewLifecycleOwner) { date ->
-            onlyPickedDay.text = getString(R.string.only_day, date.format(SHORT_DATE))
+            onlyPickedDayBox.text = getString(R.string.only_day, date.format(SHORT_DATE_FORMAT))
         }
         viewModel.notes.observe(viewLifecycleOwner) { notes ->
             adapter.setNotes(notes)
-            val filtering = searchInput.text.isNotBlank() || onlyPickedDay.isChecked
+            val filtering = searchInput.text.isNotBlank() || onlyPickedDayBox.isChecked
             emptyText.setText(if (filtering) R.string.no_matches else R.string.no_notes)
         }
         return view
@@ -84,6 +84,6 @@ class NoteListFragment : Fragment() {
 
     // date format for the checkbox
     companion object {
-        private val SHORT_DATE = DateTimeFormatter.ofPattern("d MMM")
+        private val SHORT_DATE_FORMAT = DateTimeFormatter.ofPattern("d MMM")
     }
 }

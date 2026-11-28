@@ -45,11 +45,11 @@
     </LinearLayout>
 
     <TextView
-        android:id="@+id/charCount"
+        android:id="@+id/charCountText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="end"
-        android:textColor="@color/ink_light"
+        android:textColor="@color/ink_faded"
         android:textSize="13sp" />
 
     <LinearLayout

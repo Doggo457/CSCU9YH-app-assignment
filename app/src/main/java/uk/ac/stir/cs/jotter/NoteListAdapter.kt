@@ -38,25 +38,25 @@ class NoteListAdapter(private val context: Context) : BaseAdapter() {
 
         // only the first note of a day shows the date
         val sameDayAsAbove = position > 0 && notes[position - 1].date == note.date
-        val month = if (note.date.year == LocalDate.now().year) MONTH else MONTH_YEAR
+        val monthFormat = if (note.date.year == LocalDate.now().year) MONTH_FORMAT else MONTH_YEAR_FORMAT
 
-        row.dayText.text = if (sameDayAsAbove) "" else note.date.format(DAY)
-        row.monthText.text = if (sameDayAsAbove) "" else note.date.format(month)
+        row.dayText.text = if (sameDayAsAbove) "" else note.date.format(DAY_FORMAT)
+        row.monthText.text = if (sameDayAsAbove) "" else note.date.format(monthFormat)
         row.noteText.text = note.text
         return view
     }
 
     // keeps a row's views so they're only looked up once
     private class RowViews(view: View) {
-        val dayText: TextView = view.findViewById(R.id.noteDay)
-        val monthText: TextView = view.findViewById(R.id.noteMonth)
+        val dayText: TextView = view.findViewById(R.id.dayText)
+        val monthText: TextView = view.findViewById(R.id.monthText)
         val noteText: TextView = view.findViewById(R.id.noteText)
     }
 
     // date formats for the margin
     companion object {
-        private val DAY = DateTimeFormatter.ofPattern("d")
-        private val MONTH = DateTimeFormatter.ofPattern("MMM")
-        private val MONTH_YEAR = DateTimeFormatter.ofPattern("MMM yyyy")
+        private val DAY_FORMAT = DateTimeFormatter.ofPattern("d")
+        private val MONTH_FORMAT = DateTimeFormatter.ofPattern("MMM")
+        private val MONTH_YEAR_FORMAT = DateTimeFormatter.ofPattern("MMM yyyy")
     }
 }

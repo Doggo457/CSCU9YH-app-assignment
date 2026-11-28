@@ -4,5 +4,5 @@
     <dimen name="margin_column">64dp</dimen>
     <dimen name="day_cell">46dp</dimen>
     <dimen name="day_circle">34dp</dimen>
-    <dimen name="cat_gif_height">180dp</dimen>
+    <dimen name="cat_animation_height">180dp</dimen>
 </resources>

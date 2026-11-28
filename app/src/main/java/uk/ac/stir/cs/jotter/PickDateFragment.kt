@@ -34,7 +34,7 @@ class PickDateFragment : Fragment() {
         viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
         val view = inflater.inflate(R.layout.fragment_pick_date, container, false)
         val monthGrid = view.findViewById<GridView>(R.id.monthGrid)
-        val dayInfo = view.findViewById<TextView>(R.id.dayInfo)
+        val dayNotesLink = view.findViewById<TextView>(R.id.dayNotesLink)
         monthTitle = view.findViewById(R.id.monthTitle)
 
         monthAdapter = MonthAdapter(requireContext())
@@ -48,10 +48,10 @@ class PickDateFragment : Fragment() {
             }
         }
 
-        view.findViewById<ImageButton>(R.id.previousMonth).setOnClickListener {
+        view.findViewById<ImageButton>(R.id.previousMonthButton).setOnClickListener {
             showMonth(monthAdapter.month.minusMonths(1))
         }
-        view.findViewById<ImageButton>(R.id.nextMonth).setOnClickListener {
+        view.findViewById<ImageButton>(R.id.nextMonthButton).setOnClickListener {
             showMonth(monthAdapter.month.plusMonths(1))
         }
         view.findViewById<Button>(R.id.yesterdayButton).setOnClickListener {
@@ -60,7 +60,7 @@ class PickDateFragment : Fragment() {
         view.findViewById<Button>(R.id.todayButton).setOnClickListener {
             viewModel.pickDate(LocalDate.now())
         }
-        dayInfo.setOnClickListener {
+        dayNotesLink.setOnClickListener {
             viewModel.openNotesForPickedDay()
         }
 
@@ -73,39 +73,39 @@ class PickDateFragment : Fragment() {
             monthAdapter.notifyDataSetChanged()
         }
         // the day text can only be tapped when there's something to read
-        viewModel.notesOnDate.observe(viewLifecycleOwner) { count ->
-            dayInfo.isEnabled = count > 0
-            dayInfo.text = if (count == 0) {
+        viewModel.noteCountOnDate.observe(viewLifecycleOwner) { count ->
+            dayNotesLink.isEnabled = count > 0
+            dayNotesLink.text = if (count == 0) {
                 getString(R.string.nothing_on_day)
             } else {
                 resources.getQuantityString(R.plurals.read_notes_on_day, count, count)
             }
         }
 
-        showCatGif(view.findViewById(R.id.catGif))
+        playCatAnimation(view.findViewById(R.id.catAnimation))
         return view
     }
 
     // shows a month in the grid with its name above
     private fun showMonth(month: YearMonth) {
         monthAdapter.month = month
-        monthTitle.text = month.format(MONTH_TITLE)
+        monthTitle.text = month.format(MONTH_TITLE_FORMAT)
         monthAdapter.notifyDataSetChanged()
     }
 
     // plays the handshake cat under the calendar, older phones than android 9 just skip it
-    private fun showCatGif(catGif: ImageView) {
+    private fun playCatAnimation(catAnimation: ImageView) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            val gif = ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.raw.handshake_cat))
-            catGif.setImageDrawable(gif)
-            (gif as? AnimatedImageDrawable)?.start()
+            val animation = ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.raw.handshake_cat))
+            catAnimation.setImageDrawable(animation)
+            (animation as? AnimatedImageDrawable)?.start()
         } else {
-            catGif.visibility = View.GONE
+            catAnimation.visibility = View.GONE
         }
     }
 
     // format for the month name above the grid
     companion object {
-        private val MONTH_TITLE = DateTimeFormatter.ofPattern("MMMM yyyy")
+        private val MONTH_TITLE_FORMAT = DateTimeFormatter.ofPattern("MMMM yyyy")
     }
 }
