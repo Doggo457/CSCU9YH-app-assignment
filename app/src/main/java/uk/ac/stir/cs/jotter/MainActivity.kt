@@ -29,6 +29,7 @@ class MainActivity : AppCompatActivity() {
         val tabLayout = findViewById<TabLayout>(R.id.tab_layout)
         val viewPager = findViewById<ViewPager2>(R.id.pager)
         viewPager.adapter = PageAdapter(this)
+        viewPager.offscreenPageLimit = 2
 
         val tabTitles = arrayOf(R.string.tab_date, R.string.tab_write, R.string.tab_notes)
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
