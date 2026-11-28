@@ -11,8 +11,10 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
+// popup to edit or delete a note, stays open if the phone rotates
 class EditNoteDialog : DialogFragment() {
 
+    // builds the popup with the note's text in it
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
         val args = requireArguments()
@@ -24,6 +26,7 @@ class EditNoteDialog : DialogFragment() {
 
         val view = layoutInflater.inflate(R.layout.dialog_edit_note, null)
         val noteInput = view.findViewById<EditText>(R.id.editNoteInput)
+        // only fill it in the first time so a rotate keeps your changes
         if (savedInstanceState == null) {
             noteInput.setText(note.text)
         }
@@ -47,11 +50,13 @@ class EditNoteDialog : DialogFragment() {
             .create()
     }
 
+    // names for the note's details passed into the popup
     companion object {
         private const val ARG_ID = "id"
         private const val ARG_DATE = "date"
         private const val ARG_TEXT = "text"
 
+        // makes the popup for a note
         fun newInstance(note: Note): EditNoteDialog {
             val dialog = EditNoteDialog()
             val args = Bundle()

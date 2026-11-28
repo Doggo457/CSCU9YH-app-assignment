@@ -14,10 +14,12 @@ import androidx.lifecycle.ViewModelProvider
 import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
+// second tab, write a note for the picked day
 class WriteNoteFragment : Fragment() {
 
     private lateinit var viewModel: NoteViewModel
 
+    // shows the date and sets up the counter, clear and save
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

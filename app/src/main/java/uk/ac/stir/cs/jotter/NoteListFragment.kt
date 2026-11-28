@@ -16,10 +16,12 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import java.time.format.DateTimeFormatter
 
+// third tab, shows the saved notes
 class NoteListFragment : Fragment() {
 
     private lateinit var viewModel: NoteViewModel
 
+    // sets up the list, the search box and the only this day box
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -63,12 +65,14 @@ class NoteListFragment : Fragment() {
         return view
     }
 
+    // hides the keyboard after a search
     private fun hideKeyboard(input: View) {
         input.clearFocus()
         val keyboard = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
         keyboard.hideSoftInputFromWindow(input.windowToken, 0)
     }
 
+    // date format for the checkbox
     companion object {
         private val SHORT_DATE = DateTimeFormatter.ofPattern("d MMM")
     }

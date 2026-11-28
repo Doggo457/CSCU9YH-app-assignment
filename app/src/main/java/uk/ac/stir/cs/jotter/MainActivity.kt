@@ -14,8 +14,10 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 
+// the only activity, holds the toolbar and the three tabs
 class MainActivity : AppCompatActivity() {
 
+    // sets up the toolbar, tabs and pages
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT))
@@ -27,7 +29,11 @@ class MainActivity : AppCompatActivity() {
         val tabLayout = findViewById<TabLayout>(R.id.tab_layout)
         val viewPager = findViewById<ViewPager2>(R.id.pager)
         viewPager.adapter = PageAdapter(this)
+
+        // keep all 3 tabs loaded so the notes list stays up to date
         viewPager.offscreenPageLimit = 2
+
+        // no swiping on the date tab so the calendar can swipe months instead
         viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
             override fun onPageSelected(position: Int) {
                 viewPager.isUserInputEnabled = position != 0
@@ -38,6 +44,7 @@ class MainActivity : AppCompatActivity() {
             tab.text = getString(PageAdapter.TAB_TITLES[position])
         }.attach()
 
+        // padding so the status bar, nav bar and keyboard don't cover anything
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
@@ -47,11 +54,13 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // adds the menu to the toolbar
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
         menuInflater.inflate(R.menu.main_menu, menu)
         return true
     }
 
+    // runs when something in the menu is tapped
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.deleteAll) {
             DeleteAllDialog().show(supportFragmentManager, "deleteAll")

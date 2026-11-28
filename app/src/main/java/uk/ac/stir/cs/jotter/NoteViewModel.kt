@@ -10,12 +10,14 @@ import androidx.lifecycle.SavedStateHandle
 import java.time.LocalDate
 import java.util.concurrent.Executors
 
+// shared by all three tabs, holds the picked date and the notes
 class NoteViewModel(application: Application, savedState: SavedStateHandle) :
     AndroidViewModel(application) {
 
     private val database = NoteDatabase(application)
     private val background = Executors.newSingleThreadExecutor()
 
+    // kept in savedState so it's still there if android kills the app
     private val _date = savedState.getLiveData("date", LocalDate.now())
     val date: LiveData<LocalDate> get() = _date
 
@@ -28,10 +30,12 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
     private var search = ""
     private var onlyThisDay = false
 
+    // load the notes straight away
     init {
         refresh()
     }
 
+    // changes the picked day
     fun pickDate(newDate: LocalDate) {
         if (newDate != _date.value) {
             _date.value = newDate
@@ -39,34 +43,40 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
         }
     }
 
+    // saves a note for the picked day
     fun addNote(text: String) {
         val day = selectedDate()
         runAndRefresh { database.addNote(day, text) }
     }
 
+    // saves changes to a note
     fun updateNote(note: Note, text: String) {
         runAndRefresh { database.updateNote(note.id, text) }
     }
 
+    // deletes one note
     fun deleteNote(note: Note) {
         runAndRefresh { database.deleteNote(note.id) }
     }
 
+    // deletes everything
     fun deleteAllNotes() {
         runAndRefresh { database.deleteAllNotes() }
     }
 
+    // updates the search text and the only this day box
     fun filter(searchText: String, onlySelectedDay: Boolean) {
         search = searchText.trim()
         onlyThisDay = onlySelectedDay
         refresh()
     }
 
+    // reloads the notes
     private fun refresh() {
         runAndRefresh { }
     }
 
-    // database work runs off the UI thread, postValue hands the results back
+    // does the database work in the background then reloads the list
     private fun runAndRefresh(change: () -> Unit) {
         val day = selectedDate()
         val searchText = search
@@ -82,8 +92,10 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
         }
     }
 
+    // the picked day, or today if there isn't one
     private fun selectedDate(): LocalDate = _date.value ?: LocalDate.now()
 
+    // closes the database once the app's done with it
     override fun onCleared() {
         background.execute { database.close() }
         background.shutdown()

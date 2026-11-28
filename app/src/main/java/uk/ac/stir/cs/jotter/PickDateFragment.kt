@@ -11,10 +11,12 @@ import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import java.time.LocalDate
 
+// first tab, pick a day
 class PickDateFragment : Fragment() {
 
     private lateinit var viewModel: NoteViewModel
 
+    // sets up the date picker and the yesterday and today buttons
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -36,6 +38,7 @@ class PickDateFragment : Fragment() {
         }
 
         viewModel.date.observe(viewLifecycleOwner) { date ->
+            // only move the picker if it's on a different day, otherwise it loops forever
             val shown = LocalDate.of(datePicker.year, datePicker.month + 1, datePicker.dayOfMonth)
             if (shown != date) {
                 datePicker.updateDate(date.year, date.monthValue - 1, date.dayOfMonth)

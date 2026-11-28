@@ -9,21 +9,27 @@ import android.widget.TextView
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 
+// turns the notes into rows for the list
 class NoteListAdapter(private val context: Context) : BaseAdapter() {
 
     private var notes = listOf<Note>()
 
+    // swaps in a new list and redraws
     fun setNotes(newNotes: List<Note>) {
         notes = newNotes
         notifyDataSetChanged()
     }
 
+    // how many rows
     override fun getCount() = notes.size
 
+    // the note in a row
     override fun getItem(position: Int) = notes[position]
 
+    // the note's database id
     override fun getItemId(position: Int) = notes[position].id
 
+    // fills in one row
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView
             ?: LayoutInflater.from(context).inflate(R.layout.item_note, parent, false)
@@ -40,12 +46,14 @@ class NoteListAdapter(private val context: Context) : BaseAdapter() {
         return view
     }
 
+    // keeps a row's views so they're only looked up once
     private class RowViews(view: View) {
         val dayText: TextView = view.findViewById(R.id.noteDay)
         val monthText: TextView = view.findViewById(R.id.noteMonth)
         val noteText: TextView = view.findViewById(R.id.noteText)
     }
 
+    // date formats for the margin
     companion object {
         private val DAY = DateTimeFormatter.ofPattern("d")
         private val MONTH = DateTimeFormatter.ofPattern("MMM")
