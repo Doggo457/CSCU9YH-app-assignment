@@ -50,9 +50,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
-        // padding so the status bar, nav bar and keyboard don't cover anything
+        // padding so the status bar, nav bar, camera cut-out and keyboard don't cover anything
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
-            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
             val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
             view.setPadding(bars.left, bars.top, bars.right, 0)
             viewPager.setPadding(0, 0, 0, maxOf(bars.bottom, keyboard.bottom))

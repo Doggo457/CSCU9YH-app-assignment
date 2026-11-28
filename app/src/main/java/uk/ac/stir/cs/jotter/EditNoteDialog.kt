@@ -14,18 +14,22 @@ import java.time.format.FormatStyle
 // popup to edit or delete a note, stays open if the phone rotates
 class EditNoteDialog : DialogFragment() {
 
+    private lateinit var viewModel: NoteViewModel
+    private lateinit var note: Note
+    private lateinit var noteInput: EditText
+
     // builds the popup with the note's text in it
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
-        val viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
+        viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
         val args = requireArguments()
-        val note = Note(
+        note = Note(
             args.getLong(ARG_ID),
             LocalDate.parse(args.getString(ARG_DATE)),
             args.getString(ARG_TEXT) ?: ""
         )
 
         val view = layoutInflater.inflate(R.layout.dialog_edit_note, null)
-        val noteInput = view.findViewById<EditText>(R.id.editNoteInput)
+        noteInput = view.findViewById(R.id.editNoteInput)
         // only fill it in the first time so a rotate keeps your changes
         if (savedInstanceState == null) {
             noteInput.setText(note.text)
@@ -34,20 +38,28 @@ class EditNoteDialog : DialogFragment() {
         return AlertDialog.Builder(requireContext())
             .setTitle(note.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)))
             .setView(view)
-            .setPositiveButton(R.string.save) { _, _ ->
-                val text = noteInput.text.toString().trim()
-                if (text.isEmpty()) {
-                    Toast.makeText(requireContext(), R.string.empty_note, Toast.LENGTH_SHORT).show()
-                } else {
-                    viewModel.updateNote(note, text)
-                }
-            }
+            .setPositiveButton(R.string.save, null)
             .setNegativeButton(R.string.cancel, null)
             .setNeutralButton(R.string.delete) { _, _ ->
                 viewModel.deleteNote(note)
                 Toast.makeText(requireContext(), R.string.deleted, Toast.LENGTH_SHORT).show()
             }
             .create()
+    }
+
+    // save is set up here so an empty note keeps the popup open instead of closing it
+    override fun onStart() {
+        super.onStart()
+        val popup = dialog as AlertDialog
+        popup.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val text = noteInput.text.toString().trim()
+            if (text.isEmpty()) {
+                noteInput.error = getString(R.string.empty_note)
+            } else {
+                viewModel.updateNote(note, text)
+                dismiss()
+            }
+        }
     }
 
     // names for the note's details passed into the popup
