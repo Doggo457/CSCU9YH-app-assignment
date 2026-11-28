@@ -9,6 +9,7 @@
     <string name="yesterday">Yesterday</string>
     <string name="today">Today</string>
     <string name="nothing_on_day">Nothing written on this day</string>
+    <string name="day_with_notes">%1$s, has notes</string>
     <plurals name="read_notes_on_day">
         <item quantity="one">Read the note from this day</item>
         <item quantity="other">Read the %d notes from this day</item>

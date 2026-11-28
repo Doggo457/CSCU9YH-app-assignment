@@ -9,6 +9,8 @@ import android.widget.TextView
 import androidx.core.content.ContextCompat
 import java.time.LocalDate
 import java.time.YearMonth
+import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.time.format.TextStyle
 import java.time.temporal.WeekFields
 import java.util.Locale
@@ -56,6 +58,7 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
         val day = dayAt(position)
 
         cell.dayText.background = null
+        cell.dayText.contentDescription = null
         cell.dayText.setTextColor(color(R.color.ink))
         cell.noteDot.visibility = View.INVISIBLE
 
@@ -67,6 +70,12 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
             cell.dayText.text = ""
         } else {
             cell.dayText.text = day.dayOfMonth.toString()
+            // screen readers say the full date rather than just the number
+            cell.dayText.contentDescription = if (day in daysWithNotes) {
+                context.getString(R.string.day_with_notes, day.format(FULL_DATE_FORMAT))
+            } else {
+                day.format(FULL_DATE_FORMAT)
+            }
             if (day == pickedDate) {
                 cell.dayText.setBackgroundResource(R.drawable.picked_day)
                 cell.dayText.setTextColor(color(R.color.paper))
@@ -93,5 +102,6 @@ class MonthAdapter(private val context: Context) : BaseAdapter() {
     companion object {
         const val DAYS_IN_WEEK = 7
         const val ROWS = 7
+        private val FULL_DATE_FORMAT = DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)
     }
 }
