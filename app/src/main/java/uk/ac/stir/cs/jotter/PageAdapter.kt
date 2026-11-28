@@ -13,14 +13,17 @@ class PageAdapter(activity: FragmentActivity) : FragmentStateAdapter(activity) {
     // makes the screen for a tab
     override fun createFragment(position: Int): Fragment {
         return when (position) {
-            0 -> PickDateFragment()
-            1 -> WriteNoteFragment()
+            DATE_TAB -> PickDateFragment()
+            WRITE_TAB -> WriteNoteFragment()
             else -> NoteListFragment()
         }
     }
 
-    // tab names in order
+    // tab positions and names in order
     companion object {
+        const val DATE_TAB = 0
+        const val WRITE_TAB = 1
+        const val NOTES_TAB = 2
         val TAB_TITLES = arrayOf(R.string.tab_date, R.string.tab_write, R.string.tab_notes)
     }
 }

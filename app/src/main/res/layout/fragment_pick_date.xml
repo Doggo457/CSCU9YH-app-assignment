@@ -57,8 +57,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
+            android:background="?attr/selectableItemBackground"
             android:fontFamily="serif"
-            android:textColor="@color/ink_light"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:textColor="@color/day_info_text"
             android:textSize="16sp" />
 
         <LinearLayout

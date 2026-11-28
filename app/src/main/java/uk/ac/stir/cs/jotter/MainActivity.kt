@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -39,6 +40,15 @@ class MainActivity : AppCompatActivity() {
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
             tab.text = getString(PageAdapter.TAB_TITLES[position])
         }.attach()
+
+        // the date tab can ask to jump to the notes tab
+        val viewModel = ViewModelProvider(this)[NoteViewModel::class.java]
+        viewModel.openNotesTab.observe(this) { open ->
+            if (open) {
+                viewPager.currentItem = PageAdapter.NOTES_TAB
+                viewModel.notesTabOpened()
+            }
+        }
 
         // padding so the status bar, nav bar and keyboard don't cover anything
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->

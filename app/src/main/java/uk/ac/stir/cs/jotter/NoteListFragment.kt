@@ -30,7 +30,7 @@ class NoteListFragment : Fragment() {
         viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
         val view = inflater.inflate(R.layout.fragment_note_list, container, false)
         val searchInput = view.findViewById<EditText>(R.id.searchInput)
-        val onlyThisDay = view.findViewById<CheckBox>(R.id.onlyThisDay)
+        val onlyPickedDay = view.findViewById<CheckBox>(R.id.onlyPickedDay)
         val noteList = view.findViewById<ListView>(R.id.noteList)
         val emptyText = view.findViewById<TextView>(R.id.emptyText)
 
@@ -42,7 +42,7 @@ class NoteListFragment : Fragment() {
         }
 
         searchInput.doAfterTextChanged {
-            viewModel.filter(searchInput.text.toString(), onlyThisDay.isChecked)
+            viewModel.changeSearch(searchInput.text.toString())
         }
         searchInput.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
@@ -50,16 +50,26 @@ class NoteListFragment : Fragment() {
             }
             false
         }
-        onlyThisDay.setOnCheckedChangeListener { _, checked ->
-            viewModel.filter(searchInput.text.toString(), checked)
+        onlyPickedDay.setOnCheckedChangeListener { _, checked ->
+            viewModel.showOnlyPickedDay(checked)
+        }
+
+        // keep the boxes in step when the date tab opens a day's notes
+        viewModel.searchText.observe(viewLifecycleOwner) { text ->
+            if (searchInput.text.toString() != text) {
+                searchInput.setText(text)
+            }
+        }
+        viewModel.onlyPickedDay.observe(viewLifecycleOwner) { only ->
+            onlyPickedDay.isChecked = only
         }
 
         viewModel.date.observe(viewLifecycleOwner) { date ->
-            onlyThisDay.text = getString(R.string.only_day, date.format(SHORT_DATE))
+            onlyPickedDay.text = getString(R.string.only_day, date.format(SHORT_DATE))
         }
         viewModel.notes.observe(viewLifecycleOwner) { notes ->
             adapter.setNotes(notes)
-            val filtering = searchInput.text.isNotBlank() || onlyThisDay.isChecked
+            val filtering = searchInput.text.isNotBlank() || onlyPickedDay.isChecked
             emptyText.setText(if (filtering) R.string.no_matches else R.string.no_notes)
         }
         return view

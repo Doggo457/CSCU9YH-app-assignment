@@ -9,9 +9,9 @@
     <string name="yesterday">Yesterday</string>
     <string name="today">Today</string>
     <string name="nothing_on_day">Nothing written on this day</string>
-    <plurals name="notes_on_day">
-        <item quantity="one">%d note on this day</item>
-        <item quantity="other">%d notes on this day</item>
+    <plurals name="read_notes_on_day">
+        <item quantity="one">Read the note from this day</item>
+        <item quantity="other">Read the %d notes from this day</item>
     </plurals>
 
     <string name="write_hint">Write a short note…</string>

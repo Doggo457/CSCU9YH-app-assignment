@@ -30,8 +30,14 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
     private val _daysWithNotes = MutableLiveData<Set<LocalDate>>(emptySet())
     val daysWithNotes: LiveData<Set<LocalDate>> get() = _daysWithNotes
 
-    private var search = ""
-    private var onlyThisDay = false
+    private val _searchText = MutableLiveData("")
+    val searchText: LiveData<String> get() = _searchText
+
+    private val _onlyPickedDay = MutableLiveData(false)
+    val onlyPickedDay: LiveData<Boolean> get() = _onlyPickedDay
+
+    private val _openNotesTab = MutableLiveData(false)
+    val openNotesTab: LiveData<Boolean> get() = _openNotesTab
 
     // load the notes straight away
     init {
@@ -67,11 +73,33 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
         runAndRefresh { database.deleteAllNotes() }
     }
 
-    // updates the search text and the only this day box
-    fun filter(searchText: String, onlySelectedDay: Boolean) {
-        search = searchText.trim()
-        onlyThisDay = onlySelectedDay
+    // changes what the notes list is searching for
+    fun changeSearch(text: String) {
+        if (text != _searchText.value) {
+            _searchText.value = text
+            refresh()
+        }
+    }
+
+    // turns the only this day box on or off
+    fun showOnlyPickedDay(only: Boolean) {
+        if (only != _onlyPickedDay.value) {
+            _onlyPickedDay.value = only
+            refresh()
+        }
+    }
+
+    // jumps to the notes tab showing just the picked day's notes
+    fun openNotesForPickedDay() {
+        _searchText.value = ""
+        _onlyPickedDay.value = true
+        _openNotesTab.value = true
         refresh()
+    }
+
+    // the notes tab is showing now
+    fun notesTabOpened() {
+        _openNotesTab.value = false
     }
 
     // reloads the notes
@@ -82,12 +110,12 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
     // does the database work in the background then reloads the list
     private fun runAndRefresh(change: () -> Unit) {
         val day = selectedDate()
-        val searchText = search
-        val dayOnly = onlyThisDay
+        val search = _searchText.value?.trim() ?: ""
+        val dayOnly = _onlyPickedDay.value == true
         background.execute {
             try {
                 change()
-                _notes.postValue(database.findNotes(searchText, if (dayOnly) day else null))
+                _notes.postValue(database.findNotes(search, if (dayOnly) day else null))
                 _notesOnDate.postValue(database.countNotesOn(day))
                 _daysWithNotes.postValue(database.daysWithNotes())
             } catch (e: SQLiteException) {

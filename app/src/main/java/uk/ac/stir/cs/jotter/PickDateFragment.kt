@@ -25,7 +25,7 @@ class PickDateFragment : Fragment() {
     private lateinit var monthAdapter: MonthAdapter
     private lateinit var monthTitle: TextView
 
-    // sets up the calendar and the yesterday and today buttons
+    // sets up the calendar, the day text and the yesterday and today buttons
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -60,6 +60,9 @@ class PickDateFragment : Fragment() {
         view.findViewById<Button>(R.id.todayButton).setOnClickListener {
             viewModel.pickDate(LocalDate.now())
         }
+        dayInfo.setOnClickListener {
+            viewModel.openNotesForPickedDay()
+        }
 
         viewModel.date.observe(viewLifecycleOwner) { date ->
             monthAdapter.pickedDate = date
@@ -69,11 +72,13 @@ class PickDateFragment : Fragment() {
             monthAdapter.daysWithNotes = days
             monthAdapter.notifyDataSetChanged()
         }
+        // the day text can only be tapped when there's something to read
         viewModel.notesOnDate.observe(viewLifecycleOwner) { count ->
+            dayInfo.isEnabled = count > 0
             dayInfo.text = if (count == 0) {
                 getString(R.string.nothing_on_day)
             } else {
-                resources.getQuantityString(R.plurals.notes_on_day, count, count)
+                resources.getQuantityString(R.plurals.read_notes_on_day, count, count)
             }
         }
 
