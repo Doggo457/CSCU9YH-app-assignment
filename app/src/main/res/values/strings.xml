@@ -1,5 +1,8 @@
 <resources>
     <string name="app_name">Jotter</string>
+    <string name="tab_date">Date</string>
+    <string name="tab_write">Write</string>
+    <string name="tab_notes">Notes</string>
 
     <string name="yesterday">Yesterday</string>
     <string name="today">Today</string>

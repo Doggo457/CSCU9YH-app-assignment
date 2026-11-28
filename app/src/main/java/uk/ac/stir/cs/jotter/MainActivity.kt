@@ -12,6 +12,9 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.ViewModelProvider
+import androidx.viewpager2.widget.ViewPager2
+import com.google.android.material.tabs.TabLayout
+import com.google.android.material.tabs.TabLayoutMediator
 
 class MainActivity : AppCompatActivity() {
 
@@ -23,9 +26,20 @@ class MainActivity : AppCompatActivity() {
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
 
+        val tabLayout = findViewById<TabLayout>(R.id.tab_layout)
+        val viewPager = findViewById<ViewPager2>(R.id.pager)
+        viewPager.adapter = PageAdapter(this)
+
+        val tabTitles = arrayOf(R.string.tab_date, R.string.tab_write, R.string.tab_notes)
+        TabLayoutMediator(tabLayout, viewPager) { tab, position ->
+            tab.text = getString(tabTitles[position])
+        }.attach()
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.setPadding(bars.left, bars.top, bars.right, bars.bottom)
+            val keyboard = insets.getInsets(WindowInsetsCompat.Type.ime())
+            view.setPadding(bars.left, bars.top, bars.right, 0)
+            viewPager.setPadding(0, 0, 0, maxOf(bars.bottom, keyboard.bottom))
             insets
         }
     }
