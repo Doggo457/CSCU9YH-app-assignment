@@ -25,7 +25,7 @@
         android:minHeight="?attr/actionBarSize"
         android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
         app:tabIndicatorColor="@color/margin_red"
-        app:tabSelectedTextColor="@color/paper"
+        app:tabSelectedTextColor="@color/on_cover"
         app:tabTextColor="@color/cover_text" />
 
     <androidx.viewpager2.widget.ViewPager2

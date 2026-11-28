@@ -25,7 +25,7 @@
             android:background="@color/cover"
             app:tabIndicatorColor="@color/margin_red"
             app:tabMode="fixed"
-            app:tabSelectedTextColor="@color/paper"
+            app:tabSelectedTextColor="@color/on_cover"
             app:tabTextColor="@color/cover_text" />
     </androidx.appcompat.widget.Toolbar>
 
