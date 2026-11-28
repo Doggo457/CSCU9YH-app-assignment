@@ -6,12 +6,10 @@ import android.view.Menu
 import android.view.MenuItem
 import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.lifecycle.ViewModelProvider
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -57,19 +55,9 @@ class MainActivity : AppCompatActivity() {
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         if (item.itemId == R.id.deleteAll) {
-            confirmDeleteAll()
+            DeleteAllDialog().show(supportFragmentManager, "deleteAll")
             return true
         }
         return super.onOptionsItemSelected(item)
-    }
-
-    private fun confirmDeleteAll() {
-        AlertDialog.Builder(this)
-            .setMessage(R.string.delete_all_question)
-            .setPositiveButton(R.string.delete) { _, _ ->
-                ViewModelProvider(this)[NoteViewModel::class.java].deleteAllNotes()
-            }
-            .setNegativeButton(R.string.cancel, null)
-            .show()
     }
 }
