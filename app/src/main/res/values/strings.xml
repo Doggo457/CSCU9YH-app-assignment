@@ -1,3 +1,20 @@
 <resources>
     <string name="app_name">Jotter</string>
+
+    <string name="yesterday">Yesterday</string>
+    <string name="today">Today</string>
+    <string name="nothing_on_day">Nothing written on this day</string>
+    <plurals name="notes_on_day">
+        <item quantity="one">%d note on this day</item>
+        <item quantity="other">%d notes on this day</item>
+    </plurals>
+
+    <string name="write_hint">Write a short note…</string>
+    <string name="char_count">%1$d / %2$d</string>
+    <string name="clear">Clear</string>
+    <string name="save">Save</string>
+    <string name="saved">Note saved</string>
+    <string name="empty_note">Write something first</string>
+
+    <string name="no_notes">No notes yet</string>
 </resources>
