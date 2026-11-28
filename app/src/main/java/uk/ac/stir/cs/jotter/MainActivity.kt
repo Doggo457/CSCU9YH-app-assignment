@@ -36,13 +36,6 @@ class MainActivity : AppCompatActivity() {
         // keep all 3 tabs loaded so the notes list stays up to date
         viewPager.offscreenPageLimit = 2
 
-        // no swiping on the date tab so the calendar can swipe months instead
-        viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
-            override fun onPageSelected(position: Int) {
-                viewPager.isUserInputEnabled = position != 0
-            }
-        })
-
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
             tab.text = getString(PageAdapter.TAB_TITLES[position])
         }.attach()

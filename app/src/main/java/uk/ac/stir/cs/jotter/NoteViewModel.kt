@@ -27,6 +27,9 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
     private val _notesOnDate = MutableLiveData(0)
     val notesOnDate: LiveData<Int> get() = _notesOnDate
 
+    private val _daysWithNotes = MutableLiveData<Set<LocalDate>>(emptySet())
+    val daysWithNotes: LiveData<Set<LocalDate>> get() = _daysWithNotes
+
     private var search = ""
     private var onlyThisDay = false
 
@@ -86,6 +89,7 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
                 change()
                 _notes.postValue(database.findNotes(searchText, if (dayOnly) day else null))
                 _notesOnDate.postValue(database.countNotesOn(day))
+                _daysWithNotes.postValue(database.daysWithNotes())
             } catch (e: SQLiteException) {
                 Log.e("NoteViewModel", "database problem", e)
             }

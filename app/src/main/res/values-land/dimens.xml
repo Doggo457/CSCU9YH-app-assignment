@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="day_cell">34dp</dimen>
+    <dimen name="day_circle">26dp</dimen>
+    <dimen name="cat_gif_height">120dp</dimen>
+</resources>

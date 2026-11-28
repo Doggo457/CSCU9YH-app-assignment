@@ -10,13 +10,47 @@
         android:orientation="vertical"
         android:padding="@dimen/page_padding">
 
-        <DatePicker
-            android:id="@+id/datePicker"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:datePickerMode="calendar"
-            android:headerBackground="@color/cover"
-            android:saveEnabled="false" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/previousMonth"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/previous_month"
+                android:src="@drawable/arrow_left" />
+
+            <TextView
+                android:id="@+id/monthTitle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="serif"
+                android:gravity="center"
+                android:textColor="@color/ink"
+                android:textSize="20sp" />
+
+            <ImageButton
+                android:id="@+id/nextMonth"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/next_month"
+                android:src="@drawable/arrow_right" />
+        </LinearLayout>
+
+        <GridView
+            android:id="@+id/monthGrid"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:listSelector="@android:color/transparent"
+            android:numColumns="7"
+            android:scrollbars="none"
+            android:stretchMode="columnWidth" />
 
         <TextView
             android:id="@+id/dayInfo"
@@ -51,7 +85,7 @@
         <ImageView
             android:id="@+id/catGif"
             android:layout_width="wrap_content"
-            android:layout_height="180dp"
+            android:layout_height="@dimen/cat_gif_height"
             android:layout_marginTop="12dp"
             android:adjustViewBounds="true"
             android:importantForAccessibility="no" />

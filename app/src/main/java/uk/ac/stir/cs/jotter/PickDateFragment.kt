@@ -8,19 +8,24 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
-import android.widget.DatePicker
+import android.widget.GridView
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.DateTimeFormatter
 
-// first tab, pick a day
+// first tab, pick a day on the calendar
 class PickDateFragment : Fragment() {
 
     private lateinit var viewModel: NoteViewModel
+    private lateinit var monthAdapter: MonthAdapter
+    private lateinit var monthTitle: TextView
 
-    // sets up the date picker and the yesterday and today buttons
+    // sets up the calendar and the yesterday and today buttons
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -28,11 +33,26 @@ class PickDateFragment : Fragment() {
     ): View? {
         viewModel = ViewModelProvider(requireActivity())[NoteViewModel::class.java]
         val view = inflater.inflate(R.layout.fragment_pick_date, container, false)
-        val datePicker = view.findViewById<DatePicker>(R.id.datePicker)
+        val monthGrid = view.findViewById<GridView>(R.id.monthGrid)
         val dayInfo = view.findViewById<TextView>(R.id.dayInfo)
+        monthTitle = view.findViewById(R.id.monthTitle)
 
-        datePicker.setOnDateChangedListener { _, year, month, day ->
-            viewModel.pickDate(LocalDate.of(year, month + 1, day))
+        monthAdapter = MonthAdapter(requireContext())
+        monthGrid.adapter = monthAdapter
+        // tall enough for the weekday letters and 6 weeks
+        monthGrid.layoutParams.height = resources.getDimensionPixelSize(R.dimen.day_cell) * 7
+        monthGrid.setOnItemClickListener { _, _, position, _ ->
+            val day = monthAdapter.dayAt(position)
+            if (day != null) {
+                viewModel.pickDate(day)
+            }
+        }
+
+        view.findViewById<ImageButton>(R.id.previousMonth).setOnClickListener {
+            showMonth(monthAdapter.month.minusMonths(1))
+        }
+        view.findViewById<ImageButton>(R.id.nextMonth).setOnClickListener {
+            showMonth(monthAdapter.month.plusMonths(1))
         }
         view.findViewById<Button>(R.id.yesterdayButton).setOnClickListener {
             viewModel.pickDate(LocalDate.now().minusDays(1))
@@ -42,11 +62,12 @@ class PickDateFragment : Fragment() {
         }
 
         viewModel.date.observe(viewLifecycleOwner) { date ->
-            // only move the picker if it's on a different day, otherwise it loops forever
-            val shown = LocalDate.of(datePicker.year, datePicker.month + 1, datePicker.dayOfMonth)
-            if (shown != date) {
-                datePicker.updateDate(date.year, date.monthValue - 1, date.dayOfMonth)
-            }
+            monthAdapter.pickedDate = date
+            showMonth(YearMonth.from(date))
+        }
+        viewModel.daysWithNotes.observe(viewLifecycleOwner) { days ->
+            monthAdapter.daysWithNotes = days
+            monthAdapter.notifyDataSetChanged()
         }
         viewModel.notesOnDate.observe(viewLifecycleOwner) { count ->
             dayInfo.text = if (count == 0) {
@@ -60,6 +81,13 @@ class PickDateFragment : Fragment() {
         return view
     }
 
+    // shows a month in the grid with its name above
+    private fun showMonth(month: YearMonth) {
+        monthAdapter.month = month
+        monthTitle.text = month.format(MONTH_TITLE)
+        monthAdapter.notifyDataSetChanged()
+    }
+
     // plays the handshake cat under the calendar, older phones than android 9 just skip it
     private fun showCatGif(catGif: ImageView) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -69,5 +97,10 @@ class PickDateFragment : Fragment() {
         } else {
             catGif.visibility = View.GONE
         }
+    }
+
+    // format for the month name above the grid
+    companion object {
+        private val MONTH_TITLE = DateTimeFormatter.ofPattern("MMMM yyyy")
     }
 }

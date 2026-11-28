@@ -67,6 +67,19 @@ class NoteDatabase(context: Context) {
         return notes
     }
 
+    // every day that has at least one note
+    fun daysWithNotes(): Set<LocalDate> {
+        val days = mutableSetOf<LocalDate>()
+        helper.readableDatabase.query(
+            true, TABLE_NOTES, arrayOf(KEY_DATE), null, null, null, null, null, null
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                days.add(LocalDate.parse(cursor.getString(0)))
+            }
+        }
+        return days
+    }
+
     // how many notes are on a day
     fun countNotesOn(date: LocalDate): Int {
         return DatabaseUtils.queryNumEntries(

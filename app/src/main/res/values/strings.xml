@@ -4,6 +4,8 @@
     <string name="tab_write">Write</string>
     <string name="tab_notes">Notes</string>
 
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
     <string name="yesterday">Yesterday</string>
     <string name="today">Today</string>
     <string name="nothing_on_day">Nothing written on this day</string>
