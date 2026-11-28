@@ -30,6 +30,11 @@ class MainActivity : AppCompatActivity() {
         val viewPager = findViewById<ViewPager2>(R.id.pager)
         viewPager.adapter = PageAdapter(this)
         viewPager.offscreenPageLimit = 2
+        viewPager.registerOnPageChangeCallback(object : ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) {
+                viewPager.isUserInputEnabled = position != 0
+            }
+        })
 
         val tabTitles = arrayOf(R.string.tab_date, R.string.tab_write, R.string.tab_notes)
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
