@@ -40,21 +40,17 @@
 
                 <Button
                     android:id="@+id/yesterdayButton"
-                    style="?android:attr/borderlessButtonStyle"
+                    style="@style/TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/yesterday"
-                    android:textAllCaps="false"
-                    android:textColor="@color/cover" />
+                    android:text="@string/yesterday" />
 
                 <Button
                     android:id="@+id/todayButton"
-                    style="?android:attr/borderlessButtonStyle"
+                    style="@style/TextButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/today"
-                    android:textAllCaps="false"
-                    android:textColor="@color/cover" />
+                    android:text="@string/today" />
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>

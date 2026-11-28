@@ -27,18 +27,23 @@ class NoteListAdapter(private val context: Context) : BaseAdapter() {
     override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
         val view = convertView
             ?: LayoutInflater.from(context).inflate(R.layout.item_note, parent, false)
+        val row = view.tag as? RowViews ?: RowViews(view).also { view.tag = it }
         val note = notes[position]
 
-        // only the first note of each day shows the date, so a day's notes sit together
+        // only the first note of a day shows the date
         val sameDayAsAbove = position > 0 && notes[position - 1].date == note.date
         val month = if (note.date.year == LocalDate.now().year) MONTH else MONTH_YEAR
 
-        view.findViewById<TextView>(R.id.noteDay).text =
-            if (sameDayAsAbove) "" else note.date.format(DAY)
-        view.findViewById<TextView>(R.id.noteMonth).text =
-            if (sameDayAsAbove) "" else note.date.format(month)
-        view.findViewById<TextView>(R.id.noteText).text = note.text
+        row.dayText.text = if (sameDayAsAbove) "" else note.date.format(DAY)
+        row.monthText.text = if (sameDayAsAbove) "" else note.date.format(month)
+        row.noteText.text = note.text
         return view
+    }
+
+    private class RowViews(view: View) {
+        val dayText: TextView = view.findViewById(R.id.noteDay)
+        val monthText: TextView = view.findViewById(R.id.noteMonth)
+        val noteText: TextView = view.findViewById(R.id.noteText)
     }
 
     companion object {

@@ -7,4 +7,15 @@
         <item name="android:textColorPrimary">@color/ink</item>
         <item name="android:textColorSecondary">@color/ink_light</item>
     </style>
+
+    <style name="TextButton" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/cover</item>
+    </style>
+
+    <style name="FilledButton" parent="Widget.AppCompat.Button">
+        <item name="android:backgroundTint">@color/cover</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@color/paper</item>
+    </style>
 </resources>

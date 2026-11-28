@@ -60,22 +60,18 @@
 
         <Button
             android:id="@+id/clearButton"
-            style="?android:attr/borderlessButtonStyle"
+            style="@style/TextButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/clear"
-            android:textAllCaps="false"
-            android:textColor="@color/cover" />
+            android:text="@string/clear" />
 
         <Button
             android:id="@+id/saveButton"
+            style="@style/FilledButton"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
-            android:backgroundTint="@color/cover"
-            android:text="@string/save"
-            android:textAllCaps="false"
-            android:textColor="@color/paper" />
+            android:text="@string/save" />
     </LinearLayout>
 
 </LinearLayout>

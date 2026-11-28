@@ -34,9 +34,8 @@ class MainActivity : AppCompatActivity() {
             }
         })
 
-        val tabTitles = arrayOf(R.string.tab_date, R.string.tab_write, R.string.tab_notes)
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
-            tab.text = getString(tabTitles[position])
+            tab.text = getString(PageAdapter.TAB_TITLES[position])
         }.attach()
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
