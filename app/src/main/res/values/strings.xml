@@ -20,4 +20,7 @@
     <string name="no_matches">No notes match</string>
     <string name="search_hint">Search notes</string>
     <string name="only_day">Only %1$s</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="deleted">Note deleted</string>
 </resources>

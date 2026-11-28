@@ -11,10 +11,13 @@ import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.ListView
 import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.core.widget.doAfterTextChanged
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 
 class NoteListFragment : Fragment() {
 
@@ -35,6 +38,9 @@ class NoteListFragment : Fragment() {
         val adapter = NoteListAdapter(requireContext())
         noteList.adapter = adapter
         noteList.emptyView = emptyText
+        noteList.setOnItemClickListener { _, _, position, _ ->
+            showNoteDialog(adapter.getItem(position))
+        }
 
         searchInput.doAfterTextChanged {
             viewModel.filter(searchInput.text.toString(), onlyThisDay.isChecked)
@@ -58,6 +64,28 @@ class NoteListFragment : Fragment() {
             emptyText.setText(if (filtering) R.string.no_matches else R.string.no_notes)
         }
         return view
+    }
+
+    private fun showNoteDialog(note: Note) {
+        val dialogView = layoutInflater.inflate(R.layout.dialog_edit_note, null)
+        val noteInput = dialogView.findViewById<EditText>(R.id.editNoteInput)
+        noteInput.setText(note.text)
+
+        AlertDialog.Builder(requireContext())
+            .setTitle(note.date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.FULL)))
+            .setView(dialogView)
+            .setPositiveButton(R.string.save) { _, _ ->
+                val text = noteInput.text.toString().trim()
+                if (text.isNotEmpty()) {
+                    viewModel.updateNote(note, text)
+                }
+            }
+            .setNegativeButton(R.string.cancel, null)
+            .setNeutralButton(R.string.delete) { _, _ ->
+                viewModel.deleteNote(note)
+                Toast.makeText(requireContext(), R.string.deleted, Toast.LENGTH_SHORT).show()
+            }
+            .show()
     }
 
     private fun hideKeyboard(input: View) {
