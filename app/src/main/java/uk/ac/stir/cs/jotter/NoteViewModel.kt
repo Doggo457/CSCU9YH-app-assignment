@@ -1,6 +1,8 @@
 package uk.ac.stir.cs.jotter
 
 import android.app.Application
+import android.database.sqlite.SQLiteException
+import android.util.Log
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
@@ -68,9 +70,13 @@ class NoteViewModel(application: Application) : AndroidViewModel(application) {
         val searchText = search
         val dayOnly = onlyThisDay
         background.execute {
-            change()
-            _notes.postValue(database.findNotes(searchText, if (dayOnly) day else null))
-            _notesOnDate.postValue(database.countNotesOn(day))
+            try {
+                change()
+                _notes.postValue(database.findNotes(searchText, if (dayOnly) day else null))
+                _notesOnDate.postValue(database.countNotesOn(day))
+            } catch (e: SQLiteException) {
+                Log.e("NoteViewModel", "database problem", e)
+            }
         }
     }
 

@@ -34,28 +34,29 @@ class NoteDatabase(context: Context) {
     }
 
     fun findNotes(search: String, onlyDate: LocalDate?): List<Note> {
-        var where = "$KEY_TEXT LIKE ?"
-        val args = mutableListOf("%$search%")
+        val escaped = search.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+        var where = "$KEY_TEXT LIKE ? ESCAPE '\\'"
+        val args = mutableListOf("%$escaped%")
         if (onlyDate != null) {
             where += " AND $KEY_DATE = ?"
             args.add(onlyDate.toString())
         }
 
         val notes = mutableListOf<Note>()
-        val cursor = helper.readableDatabase.query(
+        helper.readableDatabase.query(
             TABLE_NOTES, null, where, args.toTypedArray(),
             null, null, "$KEY_DATE DESC, $KEY_CREATED DESC"
-        )
-        while (cursor.moveToNext()) {
-            notes.add(
-                Note(
-                    cursor.getLong(cursor.getColumnIndexOrThrow(KEY_ID)),
-                    LocalDate.parse(cursor.getString(cursor.getColumnIndexOrThrow(KEY_DATE))),
-                    cursor.getString(cursor.getColumnIndexOrThrow(KEY_TEXT))
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                notes.add(
+                    Note(
+                        cursor.getLong(cursor.getColumnIndexOrThrow(KEY_ID)),
+                        LocalDate.parse(cursor.getString(cursor.getColumnIndexOrThrow(KEY_DATE))),
+                        cursor.getString(cursor.getColumnIndexOrThrow(KEY_TEXT))
+                    )
                 )
-            )
+            }
         }
-        cursor.close()
         return notes
     }
 
