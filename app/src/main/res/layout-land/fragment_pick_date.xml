@@ -53,6 +53,14 @@
                     android:layout_height="wrap_content"
                     android:text="@string/today" />
             </LinearLayout>
+
+            <ImageView
+                android:id="@+id/catGif"
+                android:layout_width="wrap_content"
+                android:layout_height="120dp"
+                android:layout_marginTop="8dp"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no" />
         </LinearLayout>
     </LinearLayout>
 </ScrollView>

@@ -1,11 +1,15 @@
 package uk.ac.stir.cs.jotter
 
+import android.graphics.ImageDecoder
+import android.graphics.drawable.AnimatedImageDrawable
+import android.os.Build
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.DatePicker
+import android.widget.ImageView
 import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.ViewModelProvider
@@ -51,6 +55,19 @@ class PickDateFragment : Fragment() {
                 resources.getQuantityString(R.plurals.notes_on_day, count, count)
             }
         }
+
+        showCatGif(view.findViewById(R.id.catGif))
         return view
+    }
+
+    // plays the handshake cat under the calendar, older phones than android 9 just skip it
+    private fun showCatGif(catGif: ImageView) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            val gif = ImageDecoder.decodeDrawable(ImageDecoder.createSource(resources, R.raw.handshake_cat))
+            catGif.setImageDrawable(gif)
+            (gif as? AnimatedImageDrawable)?.start()
+        } else {
+            catGif.visibility = View.GONE
+        }
     }
 }
