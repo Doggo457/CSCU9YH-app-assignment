@@ -8,6 +8,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.SavedStateHandle
 import java.time.LocalDate
+import java.time.YearMonth
 import java.util.concurrent.Executors
 
 // shared by all three tabs, holds the picked date and the notes
@@ -20,6 +21,10 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
     // kept in savedState so it's still there if android kills the app
     private val _date = savedState.getLiveData("date", LocalDate.now())
     val date: LiveData<LocalDate> get() = _date
+
+    // the month the calendar is showing, kept here so it survives a rotate
+    private val _shownMonth = MutableLiveData(YearMonth.from(pickedDate()))
+    val shownMonth: LiveData<YearMonth> get() = _shownMonth
 
     private val _notes = MutableLiveData<List<Note>>(emptyList())
     val notes: LiveData<List<Note>> get() = _notes
@@ -44,12 +49,18 @@ class NoteViewModel(application: Application, savedState: SavedStateHandle) :
         refresh()
     }
 
-    // changes the picked day
+    // changes the picked day and moves the calendar to its month
     fun pickDate(newDate: LocalDate) {
+        _shownMonth.value = YearMonth.from(newDate)
         if (newDate != _date.value) {
             _date.value = newDate
             refresh()
         }
+    }
+
+    // moves the calendar to another month without picking a day
+    fun showMonth(month: YearMonth) {
+        _shownMonth.value = month
     }
 
     // saves a note for the picked day
